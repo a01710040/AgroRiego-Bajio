@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>AgroRiego Bajío – Project Booklet</title>
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1f2a24; font-size: 9.6pt; line-height: 1.38; }
+  .page { width: 148mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always; padding: 17mm 11mm 13mm; }
+  .page:last-child { page-break-after: auto; }
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 11mm; background: #2F7D4F; color: #fff;
+         display: flex; align-items: center; justify-content: space-between; padding: 0 11mm; font-weight: 600; font-size: 9pt; letter-spacing: .3px; }
+  .bar span:last-child { opacity: .8; font-weight: 400; }
+  .foot { position: absolute; bottom: 5mm; left: 11mm; right: 11mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #7a867e; border-top: .3mm solid #dfe8e1; padding-top: 1.6mm; }
+  h1 { font-size: 17pt; margin: 0 0 3mm; color: #1F5C3A; line-height: 1.15; }
+  h2 { font-size: 11.5pt; margin: 4mm 0 1.8mm; color: #2F7D4F; }
+  p { margin: 0 0 2.2mm; }
+  ul, ol { margin: 0 0 2.4mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.2pt; background: #eef4f0; padding: 0 1mm; border-radius: 1mm; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 7.4pt; background: #13261b; color: #d7f0de; padding: 2.6mm 3mm; border-radius: 2mm; margin: 0 0 2.6mm; white-space: pre-wrap; line-height: 1.32; }
+  pre .c { color: #8fbf9f; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin-bottom: 2.6mm; }
+  th { background: #e5f0e8; text-align: left; padding: 1.3mm 1.6mm; color: #1F5C3A; }
+  td { border-bottom: .25mm solid #e3ebe5; padding: 1.2mm 1.6mm; vertical-align: top; }
+  img { max-width: 100%; display: block; }
+  .fig { border: .3mm solid #dfe8e1; border-radius: 2mm; padding: 1.5mm; margin: 1mm 0 2mm; background: #fff; }
+  .cap { font-size: 7.6pt; color: #66736b; margin: -1mm 0 2.4mm; }
+  .note { background: #fff7e6; border-left: 1.2mm solid #f2a33a; padding: 2mm 2.6mm; border-radius: 1.5mm; font-size: 8.6pt; margin: 2mm 0; }
+  .tip  { background: #eaf5ee; border-left: 1.2mm solid #2F7D4F; padding: 2mm 2.6mm; border-radius: 1.5mm; font-size: 8.6pt; margin: 2mm 0; }
+  .item { display: flex; gap: 3mm; margin-bottom: 3.2mm; align-items: flex-start; }
+  .ico { flex: 0 0 15mm; height: 15mm; border-radius: 3mm; background: #e5f0e8; display: flex; align-items: center; justify-content: center; font-size: 19pt; }
+  .item b { color: #1F5C3A; font-size: 10pt; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 8mm; margin-bottom: 2.2mm; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: #ff7a1a; color: #fff; font-weight: 700; font-size: 8pt; display: flex; align-items: center; justify-content: center; }
+  .steps ul { list-style: disc; padding-left: 5mm; margin-top: 1mm; }
+  .steps ul li { counter-increment: none; padding-left: 0; margin-bottom: .6mm; }
+  .steps ul li::before { content: none; }
+  .stat { display: flex; gap: 3mm; margin: 2mm 0 3mm; }
+  .stat div { flex: 1; background: #1F5C3A; color: #fff; border-radius: 2.5mm; padding: 2.6mm; }
+  .stat b { display: block; font-size: 18pt; line-height: 1; margin-bottom: 1mm; }
+  .stat span { font-size: 7.6pt; opacity: .9; }
+  .flow { display: flex; align-items: stretch; gap: 1.4mm; margin: 2mm 0 3mm; font-size: 7.6pt; text-align: center; }
+  .flow div { flex: 1; background: #e5f0e8; border-radius: 2mm; padding: 2mm 1mm; }
+  .flow div b { display: block; color: #1F5C3A; font-size: 8.4pt; margin-bottom: .6mm; }
+  .flow i { align-self: center; color: #2F7D4F; font-style: normal; font-weight: 700; }
+  .shots { display: flex; gap: 2.4mm; }
+  .shots img { flex: 1; width: 0; border: .3mm solid #dfe8e1; border-radius: 2mm; }
+  .leds { display: flex; gap: 2mm; margin-bottom: 2.6mm; }
+  .leds div { flex: 1; border-radius: 2mm; padding: 2mm; font-size: 8pt; background: #f6f9f7; border: .3mm solid #e3ebe5; }
+  .dot { display: inline-block; width: 3mm; height: 3mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -0.3mm; }
+  /* Portada */
+  .cover { padding: 0; background: linear-gradient(165deg, #1F5C3A 0%, #2F7D4F 55%, #6fb88a 100%); color: #fff; }
+  .cover .in { padding: 20mm 13mm 0; }
+  .cover .kicker { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+  .cover h1 { color: #fff; font-size: 30pt; margin: 3mm 0 2mm; }
+  .cover .sub { font-size: 12pt; opacity: .95; max-width: 110mm; }
+  .cover .pcb { margin: 9mm 6mm 0; background: rgba(255,255,255,.95); border-radius: 4mm; padding: 2mm; }
+  .cover .team { position: absolute; bottom: 12mm; left: 13mm; right: 13mm; font-size: 9.4pt; }
+  .cover .team b { font-size: 10.5pt; }
+  .cover .gh { margin-top: 3mm; background: rgba(0,0,0,.22); border-radius: 2mm; padding: 2mm 3mm; font-family: Consolas, monospace; font-size: 9pt; }
+  .toc td { border: none; padding: .9mm 0; font-size: 9.4pt; }
+  .toc td:last-child { text-align: right; color: #2F7D4F; font-weight: 600; }
+  .toc .dots { border-bottom: .3mm dotted #b9c8bd; }
+  .notes div { border-bottom: .3mm solid #dfe8e1; height: 8.4mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. PORTADA -->
+<section class="page cover">
+  <div class="in">
+    <div class="kicker">Project Booklet · NodeMCU ESP32 IoT</div>
+    <h1>💧 AgroRiego Bajío</h1>
+    <div class="sub">Monitoreo de humedad de suelo en tiempo real para un riego eficiente en el Bajío.</div>
+  </div>
+  <div class="pcb"><img src="../../hardware/caja_mdf_protoboard/Vista_3D_caja.png" alt="Caja AgroRiego de MDF"></div>
+  <div class="team">
+    <b>Equipo</b><br>
+    Raúl Enrique Torres Ledesma<br>
+    Ernesto Alonso Beltrán Acosta<br>
+    Tecnológico de Monterrey · Diciembre 2026
+    <div class="gh">🔗 github.com/a01710040/AgroRiego-Bajio</div>
+  </div>
+</section>
+
+<!-- 2. BIENVENIDA + CONTENIDO -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Bienvenida</span></div>
+  <h1>Bienvenido</h1>
+  <p>Este booklet te guía, paso a paso, para construir <b>AgroRiego Bajío</b>: un sistema IoT que mide la humedad del suelo de una parcela, la manda a la nube cada 10 segundos y le dice al agricultor, desde su celular, <b>si conviene regar o no</b>.</p>
+  <p>No necesitas ser experto. Si sigues los capítulos en orden (descargas, componentes, conexión, armado, programación, nube y app), tendrás el sistema funcionando. No hace falta soldar: todo va en una protoboard. Los archivos (código, app web, caja de MDF y el diseño de PCB) están en el repositorio de GitHub del proyecto.</p>
+  <div class="tip"><b>Basado en:</b> el capítulo <i>"Flower, Plant Watering"</i> del <i>NodeMCU Project Booklet</i>, llevado a un caso real del campo del Bajío con ESP32, la nube Ubidots y una app web.</div>
+  <h2>Contenido</h2>
+  <table class="toc">
+    <tr><td>Descargas necesarias</td><td class="dots"></td><td>3</td></tr>
+    <tr><td>Conoce el kit</td><td class="dots"></td><td>4</td></tr>
+    <tr><td>El problema y la solución</td><td class="dots"></td><td>6</td></tr>
+    <tr><td>Diagrama de conexión</td><td class="dots"></td><td>7</td></tr>
+    <tr><td>Armado en protoboard y caja</td><td class="dots"></td><td>8</td></tr>
+    <tr><td>Nuestra PCB y lecciones aprendidas</td><td class="dots"></td><td>9</td></tr>
+    <tr><td>Programación paso a paso</td><td class="dots"></td><td>10</td></tr>
+    <tr><td>El código</td><td class="dots"></td><td>11</td></tr>
+    <tr><td>Ubidots: la nube</td><td class="dots"></td><td>12</td></tr>
+    <tr><td>La app web</td><td class="dots"></td><td>13</td></tr>
+    <tr><td>Prueba y LEDs de estado</td><td class="dots"></td><td>14</td></tr>
+    <tr><td>Costos y modelo de negocio</td><td class="dots"></td><td>15</td></tr>
+    <tr><td>Equipo, repositorio y trabajo futuro</td><td class="dots"></td><td>16</td></tr>
+  </table>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>2</span></div>
+</section>
+
+<!-- 3. DESCARGAS -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Descargas necesarias</span></div>
+  <h1>Descargas necesarias</h1>
+  <table>
+    <tr><th>Qué</th><th>Para qué</th><th>Dónde</th></tr>
+    <tr><td><b>Arduino IDE 2.x</b></td><td>Escribir y subir el programa al ESP32</td><td class="mono">arduino.cc/en/software</td></tr>
+    <tr><td><b>Paquete ESP32</b> (Espressif)</td><td>Que el IDE reconozca la tarjeta</td><td>URL para el Gestor de placas (abajo)</td></tr>
+    <tr><td><b>Driver USB</b> CP210x o CH340</td><td>Que Windows vea el puerto COM del NodeMCU</td><td>Según el chip USB de tu placa</td></tr>
+    <tr><td><b>Cuenta Ubidots STEM</b></td><td>Guardar y graficar los datos (gratis, uso educativo)</td><td class="mono">ubidots.com/stem</td></tr>
+    <tr><td><b>KiCad 9</b> (opcional)</td><td>Ver el esquemático y la PCB que diseñamos</td><td class="mono">kicad.org</td></tr>
+    <tr><td><b>Repositorio</b></td><td>Código, app web, caja de MDF y PCB</td><td class="mono">github.com/a01710040/AgroRiego-Bajio</td></tr>
+  </table>
+  <h2>URL del Gestor de placas</h2>
+  <p>En Arduino IDE ve a <i>Archivo → Preferencias → URLs adicionales del Gestor de placas</i> y pega:</p>
+  <pre>https://espressif.github.io/arduino-esp32/package_esp32_index.json</pre>
+  <p>Después, en <i>Herramientas → Placa → Gestor de placas</i>, busca <b>esp32</b> (de Espressif Systems) e instálalo.</p>
+  <div class="note"><b>Librerías:</b> ¡ninguna extra! <code>WiFi.h</code>, <code>HTTPClient.h</code> y <code>time.h</code> ya vienen con el paquete ESP32.</div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>3</span></div>
+</section>
+
+<!-- 4. CONOCE EL KIT 1 -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Conoce el kit</span></div>
+  <h1>Conoce el kit</h1>
+  <div class="item"><div class="ico">🧠</div><div><b>NodeMCU ESP32 DevKit V1 (30 pines)</b><br>Microcontrolador de doble núcleo a 240 MHz con <b>WiFi y Bluetooth</b> integrados. Su convertidor analógico-digital (ADC) de 12 bits lee el sensor de 0 a 4095. Usamos el <b>ADC1 (GPIO34)</b> porque sigue funcionando con el WiFi encendido. Se alimenta y programa por USB.</div></div>
+  <div class="item"><div class="ico">🌱</div><div><b>Sensor de humedad de suelo + módulo LM393</b><br>Sonda de dos picos que se clava en la tierra: entre más húmedo el suelo, menor resistencia entre las puntas. El módulo da una salida <b>analógica (AO)</b>, proporcional a la humedad, y una <b>digital (DO)</b> con umbral ajustable por potenciómetro. Lo alimentamos a <b>3.3 V</b> para no rebasar el máximo del ADC.</div></div>
+  <div class="item"><div class="ico">💡</div><div><b>3 LEDs de estado (3 mm)</b><br><span class="dot" style="background:#3fae5f"></span>verde = el micro opera · <span class="dot" style="background:#f2c230"></span>amarillo = WiFi · <span class="dot" style="background:#d9412f"></span>rojo = enlace con Ubidots. Cada uno con resistencia de <b>330 Ω</b> (≈4 mA).</div></div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>4</span></div>
+</section>
+
+<!-- 5. CONOCE EL KIT 2 -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Conoce el kit</span></div>
+  <div class="item"><div class="ico">🔌</div><div><b>Placa de expansión + protoboard</b><br>El NodeMCU se monta en una <b>placa de expansión</b>: cada pin tiene tres terminales, <b>G</b> (tierra), <b>V</b> (alimentación) y <b>S</b> (señal). Los LEDs y sus resistencias van en una <b>protoboard</b>. Todo se une con cables dupont hembra-macho: <b>no hay que soldar</b>.</div></div>
+  <div class="item"><div class="ico">📦</div><div><b>Caja de MDF de 3 mm</b><br>Cortada con láser, con uniones de dedos. Lleva los 3 LEDs en la tapa, el hueco del USB, la salida del cable de la sonda y el lema grabado.</div></div>
+  <div class="item"><div class="ico">☁️</div><div><b>Ubidots (nube IoT)</b><br>Recibe los datos por HTTP con un <i>token</i>, guarda el historial y arma tableros. La versión <b>STEM</b> es gratuita para escuelas.</div></div>
+  <div class="item"><div class="ico">📱</div><div><b>App web AgroRiego</b><br>Página (HTML, CSS y JavaScript) para el celular del productor: semáforo de riego, historial y umbrales por cultivo.</div></div>
+  <h2>Lista de materiales</h2>
+  <table>
+    <tr><th>Pieza</th><th>Cant.</th><th>También se le dice…</th></tr>
+    <tr><td>NodeMCU ESP32 DevKit V1 (30 pines)</td><td>1</td><td>ESP-WROOM-32</td></tr>
+    <tr><td>Placa de expansión ESP32 30 pines</td><td>1</td><td>shield, breakout</td></tr>
+    <tr><td>Sensor de humedad + LM393</td><td>1</td><td>YL-69, FC-28, HL-69</td></tr>
+    <tr><td>Protoboard (~17 × 5.5 cm)</td><td>1</td><td>breadboard</td></tr>
+    <tr><td>Resistencia 330 Ω ¼ W</td><td>3</td><td>naranja-naranja-café</td></tr>
+    <tr><td>LED 3 mm verde, amarillo, rojo</td><td>3</td><td>LED T1</td></tr>
+    <tr><td>Cables dupont hembra-macho</td><td>~10</td><td>jumpers H-M</td></tr>
+  </table>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>5</span></div>
+</section>
+
+<!-- 6. PROBLEMA Y SOLUCIÓN -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>El proyecto</span></div>
+  <h1>El problema y la solución</h1>
+  <p>Muchos productores del Bajío riegan <b>a horario fijo o por costumbre</b>, sin saber cuánta agua necesita el suelo. Eso desperdicia agua, energía de bombeo y dinero, y puede dañar el cultivo por exceso o por falta de riego.</p>
+  <div class="stat">
+    <div><b>~76 %</b><span>del agua concesionada de uso consuntivo en México es para la agricultura (CONAGUA, 2023)</span></div>
+    <div><b>~40 %</b><span>eficiencia de aplicación del riego en Guanajuato, donde el riego por gravedad cubre ~85 % de la superficie (SDAyR)</span></div>
+  </div>
+  <h2>Cómo funciona</h2>
+  <div class="flow">
+    <div><b>Sensor</b>Sonda + LM393 en la tierra</div><i>→</i>
+    <div><b>ESP32</b>Promedia, calcula % y pone la hora</div><i>→</i>
+    <div><b>WiFi / HTTP</b>Cada 10 s</div><i>→</i>
+    <div><b>Ubidots</b>Historial y tablero</div><i>→</i>
+    <div><b>App</b>Semáforo en el celular</div>
+  </div>
+  <ol>
+    <li><b>Adquisición:</b> el ESP32 lee la salida analógica del sensor, promedia 10 lecturas para reducir el ruido y la convierte a porcentaje con una calibración (0 % al aire, 100 % en agua).</li>
+    <li><b>Conectividad:</b> se conecta por WiFi, sincroniza la hora por internet (NTP) y envía cada lectura con fecha y hora a Ubidots.</li>
+    <li><b>Estatus:</b> tres LEDs indican si el micro, el WiFi y la nube están bien (parpadeo lento) o fallan (parpadeo rápido).</li>
+    <li><b>Decisión:</b> la app compara la humedad con los umbrales del cultivo y muestra <span style="color:#c77a00"><b>"Suelo seco, conviene regar"</b></span>, <span style="color:#2F7D4F"><b>"Humedad adecuada"</b></span> o <span style="color:#2a78b8"><b>"Suelo saturado, no riegues"</b></span>.</li>
+  </ol>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>6</span></div>
+</section>
+
+<!-- 7. DIAGRAMA DE CONEXIÓN -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Diagrama de conexión</span></div>
+  <h1>Diagrama de conexión</h1>
+  <div class="fig"><img src="../../hardware/docs/Conexiones_protoboard.png" alt="Conexiones en protoboard"></div>
+  <div class="cap">Conexiones en protoboard. Imagen grande en <span class="mono">hardware/docs/Conexiones_protoboard.png</span>.</div>
+  <table>
+    <tr><th>Placa de expansión</th><th>Va a…</th><th>En el código</th></tr>
+    <tr><td><b>D34 · S</b></td><td>AO del módulo LM393</td><td><code>SOIL_AO</code></td></tr>
+    <tr><td>D34 · V (3.3 V)</td><td>VCC del LM393 (riel +)</td><td>—</td></tr>
+    <tr><td>D34 · G</td><td>GND del LM393 y riel − de la protoboard</td><td>—</td></tr>
+    <tr><td><b>D25 · S</b></td><td>330 Ω → LED verde → GND</td><td><code>LED_MCU</code></td></tr>
+    <tr><td><b>D26 · S</b></td><td>330 Ω → LED amarillo → GND</td><td><code>LED_WIFI</code></td></tr>
+    <tr><td><b>D27 · S</b></td><td>330 Ω → LED rojo → GND</td><td><code>LED_CLOUD</code></td></tr>
+  </table>
+  <div class="note"><b>Importante:</b> pon el jumper de alimentación de la placa de expansión en <b>3.3 V</b>. Con 5 V, la salida AO del sensor puede pasar del máximo que aguanta el ADC del ESP32.</div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>7</span></div>
+</section>
+
+<!-- 8. ARMADO -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Armado</span></div>
+  <h1>Armado en protoboard y caja</h1>
+  <ol class="steps">
+    <li><b>ESP32:</b> monta el NodeMCU en la placa de expansión, con el USB hacia afuera. Jumper de alimentación en <b>3.3 V</b>.</li>
+    <li><b>LEDs en la protoboard:</b> para cada LED, conecta una <b>resistencia de 330 Ω</b> a su <b>pata larga (+)</b>, y la <b>pata corta (−)</b> al <b>riel −</b>.</li>
+    <li><b>Señales de los LEDs:</b> con cables hembra-macho, une la <b>S</b> de D25, D26 y D27 al extremo libre de cada resistencia (verde, amarillo, rojo).</li>
+    <li><b>Tierra y 3.3 V:</b> lleva la <b>G</b> de D34 al riel − y la <b>V</b> de D34 al riel +.</li>
+    <li><b>Sensor:</b> VCC del LM393 al riel +, GND al riel −, y <b>AO a la S de D34</b> (pasando por una tira de la protoboard). DO queda sin conectar.</li>
+    <li><b>Sonda:</b> sus 2 cables van al otro lado del LM393 (sin polaridad). La sonda se clava en la maceta.</li>
+    <li><b>Caja de MDF:</b> pega la protoboard en su marca del piso, pon los LEDs en la tapa y saca el cable de la sonda por el agujero <b>SENSOR</b>. Instrucciones en <span class="mono">hardware/caja_mdf_protoboard</span>.</li>
+  </ol>
+  <div class="tip"><b>Antes de conectar el USB:</b> revisa con el multímetro en continuidad que el <b>riel +</b> y el <b>riel −</b> <b>no suenen</b> entre sí. Si suenan, hay un corto.</div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>8</span></div>
+</section>
+
+<!-- 9. PCB -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Nuestra PCB</span></div>
+  <h1>Nuestra PCB y lecciones aprendidas</h1>
+  <p>También diseñamos una <b>tarjeta propia</b> en KiCad 9 y la fresamos en la CNC de la escuela. El diseño completo (esquemático, PCB y Gerbers) está en el repositorio.</p>
+  <div class="fig"><img src="../../hardware/docs/Vista_3D_arriba.png" alt="Vista 3D de la PCB"></div>
+  <div class="cap">Tarjeta AgroRiego: una cara, 99 × 60 mm, NodeMCU en zócalos y salida de pines libres.</div>
+  <table>
+    <tr><th>Versión</th><th>Qué pasó</th><th>Lección</th></tr>
+    <tr><td>v2</td><td>22.86 mm entre filas: el NodeMCU no entró</td><td>Medir el módulo real e imprimir la placa 1:1</td></tr>
+    <tr><td>v4</td><td>Fresado poco profundo: todas las pistas en corto con el cobre sobrante</td><td>Revisar la profundidad de corte y probar continuidad <b>antes</b> de soldar</td></tr>
+  </table>
+  <div class="note"><b>Plan B:</b> sin más placas de cobre, armamos el circuito en <b>protoboard</b>. Los pines son los mismos que en la PCB, así que el programa no cambió. En producción, una PCB fabricada por lote sustituiría a la protoboard.</div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>9</span></div>
+</section>
+<!-- 10. PROGRAMACIÓN -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Programación</span></div>
+  <h1>Programación paso a paso</h1>
+  <ol class="steps">
+    <li>Descarga el repositorio y abre <span class="mono">firmware/AgroRiego_ESP32/AgroRiego_ESP32.ino</span> en Arduino IDE. La carpeta debe llamarse igual que el archivo <span class="mono">.ino</span>.</li>
+    <li>En la misma carpeta, copia <span class="mono">secrets_example.h</span> como <b><span class="mono">secrets.h</span></b> (revisa que no quede como <span class="mono">secrets.h.ino</span>) y escribe tus datos:
+<pre>const char* WIFI_SSID     = "NOMBRE_DE_TU_RED";
+const char* WIFI_PASSWORD = "CONTRASENA_DE_TU_RED";
+const char* UBIDOTS_TOKEN = "TU_TOKEN_DE_UBIDOTS";</pre></li>
+    <li>En <i>Herramientas</i>, elige la placa <b>ESP32 Dev Module</b> y el <b>puerto COM</b> del NodeMCU.</li>
+    <li>Presiona <b>Subir (→)</b>. Si se queda en "Connecting…", mantén presionado el botón <b>BOOT</b> del NodeMCU hasta que empiece a cargar.</li>
+    <li>Abre el <b>Monitor serie a 115200 baudios</b>. Verás la IP, el ADC crudo y la humedad cada 10 s.</li>
+    <li><b>Calibra:</b> anota el ADC crudo con la sonda <b>al aire</b> (→ <code>SOIL_AIR</code>) y con la sonda <b>en un vaso de agua</b> (→ <code>SOIL_WATER</code>). Cambia esos valores en el código y vuelve a subirlo.</li>
+  </ol>
+  <div class="note"><b>Seguridad:</b> <span class="mono">secrets.h</span> está en <span class="mono">.gitignore</span> y nunca se sube a GitHub. Si un token se publica por error, regenéralo en Ubidots.</div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>10</span></div>
+</section>
+
+<!-- 11. CÓDIGO -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>El código</span></div>
+  <h1>El código (partes clave)</h1>
+  <h2>1 · Leer el sensor y convertir a %</h2>
+<pre>float readSoilPercent(int &amp;rawOut) {
+  long sum = 0;
+  for (int i = 0; i &lt; 10; i++) {        <span class="c">// promedio de 10 lecturas</span>
+    sum += analogRead(SOIL_AO);
+    delay(10);
+  }
+  rawOut = sum / 10;
+  float pct = map(rawOut, SOIL_AIR, SOIL_WATER, 0, 100);
+  return constrain(pct, 0, 100);         <span class="c">// 0 % aire, 100 % agua</span>
+}</pre>
+  <h2>2 · Enviar a Ubidots con fecha y hora</h2>
+<pre>snprintf(payload, sizeof(payload),
+  "{\"humedad_suelo\":{\"value\":%.1f,\"timestamp\":%llu}}", soil, ts);
+http.begin("http://industrial.api.ubidots.com/api/v1.6/devices/"
+           "agroriego-esp32/");
+http.addHeader("Content-Type", "application/json");
+http.addHeader("X-Auth-Token", UBIDOTS_TOKEN);
+int code = http.POST(payload);           <span class="c">// 200/201 = OK</span></pre>
+  <h2>3 · LEDs que parpadean sin bloquear</h2>
+<pre>void blinkUpdate(Blinker &amp;b, unsigned long interval) {
+  if (millis() - b.last &gt;= interval) {   <span class="c">// sin delay(): el loop sigue</span>
+    b.last = millis();
+    b.state = !b.state;
+    digitalWrite(b.pin, b.state);
+  }
+}
+blinkUpdate(bMcu, 500);  <span class="c">// LED verde: el micro funciona</span></pre>
+  <p>El programa completo está en el repositorio, comentado línea por línea.</p>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>11</span></div>
+</section>
+
+<!-- 12. UBIDOTS -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Ubidots</span></div>
+  <h1>Ubidots: la nube</h1>
+  <ol class="steps">
+    <li>Crea tu cuenta en <b>Ubidots STEM</b> (gratis, uso educativo).</li>
+    <li>Entra a tu usuario → <b>API Credentials</b> y copia el <b>Default token</b> en <span class="mono">secrets.h</span>.</li>
+    <li>Enciende el ESP32. Con el primer envío, Ubidots crea solo el dispositivo <b><span class="mono">agroriego-esp32</span></b> y la variable <b><span class="mono">humedad_suelo</span></b>.</li>
+    <li>Ve a <b>Data → Dashboards</b> y crea un tablero con estos widgets:
+      <ul>
+        <li><b>Line chart:</b> tendencia de la humedad.</li>
+        <li><b>Gauge / Metric:</b> valor actual (0–100 %).</li>
+        <li><b>Values table:</b> historial con fecha y hora.</li>
+        <li><b>Metric (Average):</b> promedio del periodo.</li>
+      </ul></li>
+    <li>Para la app web, crea un <b>token de solo lectura</b>: así la página puede ver los datos, pero no cambiarlos.</li>
+  </ol>
+  <div class="tip"><b>Cómo viaja el dato:</b> el ESP32 hace un <b>POST</b> con un JSON (<span class="mono">{"humedad_suelo": {"value": 54.0, "timestamp": …}}</span>) y la app lo lee con un <b>GET</b> a la API REST de Ubidots: <span class="mono">/api/v1.6/devices/agroriego-esp32/humedad_suelo/values</span>.</div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>12</span></div>
+</section>
+
+<!-- 13. APP WEB -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>La app web</span></div>
+  <h1>La app web</h1>
+  <p>Diseñada <b>para el celular del productor</b>: textos grandes, colores claros para usarla bajo el sol y lenguaje sin tecnicismos.</p>
+  <div class="shots">
+    <img src="../imagenes/web_login.png" alt="Login">
+    <img src="../imagenes/web_inicio.png" alt="Inicio">
+    <img src="../imagenes/web_historial.png" alt="Historial">
+  </div>
+  <div class="cap" style="margin-top:1.4mm">Acceso (dueño o invitado) · Inicio con semáforo · Historial con estadísticas.</div>
+  <table>
+    <tr><th>Pantalla</th><th>Qué muestra</th></tr>
+    <tr><td><b>Inicio</b></td><td>Humedad actual en un medidor de color, mensaje de riego, "última lectura hace X min" y la gráfica de la última hora.</td></tr>
+    <tr><td><b>Historial</b></td><td>Gráfica de 1 h, 24 h o 7 días, con promedio, máximo y mínimo.</td></tr>
+    <tr><td><b>Ajustes</b></td><td>Solo el dueño: nombre de la parcela, cultivo (maíz, sorgo, fresa o brócoli) y umbrales "seco" y "saturado".</td></tr>
+    <tr><td><b>Sin señal</b></td><td>Si no llega un dato en 15 min, avisa "Sin señal del sensor".</td></tr>
+  </table>
+  <p>Ábrela con <span class="mono">web/index.html</span>. El token y el login del dueño van en <span class="mono">web/config.js</span> (copia de <span class="mono">config_example.js</span>, no se sube a GitHub). Sin ese archivo funciona en <b>modo prueba</b>, con datos simulados.</p>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>13</span></div>
+</section>
+
+<!-- 14. PRUEBA -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Prueba</span></div>
+  <h1>Prueba y LEDs de estado</h1>
+  <div class="leds">
+    <div><span class="dot" style="background:#3fae5f"></span><b>Verde · Operando</b><br>Parpadeo (0.5 s): el micro funciona.<br>Apagado o fijo: el programa se detuvo.</div>
+    <div><span class="dot" style="background:#f2c230"></span><b>Amarillo · WiFi</b><br>Lento (1 s): conectado.<br>Rápido: sin WiFi, reintentando.</div>
+    <div><span class="dot" style="background:#d9412f"></span><b>Rojo · Ubidots</b><br>Lento (1 s): último envío OK.<br>Rápido: falló el envío.</div>
+  </div>
+  <h2>Prueba de funcionamiento</h2>
+  <ol class="steps">
+    <li>Sonda <b>al aire</b> → la app marca ~0 % y "Suelo seco, conviene regar".</li>
+    <li>Sonda en <b>tierra húmeda</b> → sube la humedad y pasa a "Humedad adecuada".</li>
+    <li>Sonda en <b>agua</b> → ~100 % y "Suelo saturado, no riegues".</li>
+    <li>Apaga el WiFi → el LED amarillo y el rojo parpadean rápido; al volver, se recupera solo.</li>
+  </ol>
+  <h2>Si algo falla</h2>
+  <table>
+    <tr><th>Síntoma</th><th>Revisa</th></tr>
+    <tr><td>Siempre 0 % o 100 %</td><td>Calibración (<code>SOIL_AIR</code> / <code>SOIL_WATER</code>) y cable AO en la S de D34</td></tr>
+    <tr><td>Amarillo rápido</td><td>Nombre y contraseña del WiFi (el ESP32 solo usa redes de 2.4 GHz)</td></tr>
+    <tr><td>Rojo rápido</td><td>Token de Ubidots; ver "Ubidots HTTP" en el monitor serie</td></tr>
+    <tr><td>LED apagado</td><td>Pata larga hacia la resistencia; pata corta al riel −</td></tr>
+    <tr><td>No sube el programa</td><td>Puerto COM, driver USB, mantener presionado BOOT</td></tr>
+  </table>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>14</span></div>
+</section>
+
+<!-- 15. COSTOS Y NEGOCIO -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Negocio</span></div>
+  <h1>Costos y modelo de negocio</h1>
+  <div class="stat">
+    <div><b>≈ $510</b><span>MXN de materiales por unidad (prototipo, precios estimados)</span></div>
+    <div><b>$0</b><span>costo de nube en la etapa escolar (Ubidots STEM)</span></div>
+  </div>
+  <table>
+    <tr><th>Bloque</th><th>Propuesta</th></tr>
+    <tr><td><b>Cliente</b></td><td>Productor pequeño y mediano del Bajío (maíz, sorgo, hortalizas) y técnicos agrícolas</td></tr>
+    <tr><td><b>Dolor</b></td><td>Riega a ciegas; paga bombeo y agua de más; acuíferos sobreexplotados</td></tr>
+    <tr><td><b>Valor</b></td><td>"Riega solo cuando tu suelo lo necesita", visto en el celular con un semáforo simple</td></tr>
+    <tr><td><b>Ingresos</b></td><td>Kit instalado (ej. $1,200 MXN) + suscripción a la app y alertas (ej. $99 MXN al mes)</td></tr>
+    <tr><td><b>Canales</b></td><td>Asociaciones de productores, distribuidores de insumos, programas de tecnificación del riego</td></tr>
+    <tr><td><b>Métrica</b></td><td>Riegos evitados, m³ de agua y kWh de bombeo ahorrados</td></tr>
+  </table>
+  <div class="note"><b>Supuestos por validar:</b> los precios del kit y de la suscripción son un escenario ilustrativo. El siguiente paso es entrevistar a productores y medir el ahorro real en una parcela piloto.</div>
+  <h2>Riesgos y mitigación</h2>
+  <ul>
+    <li>Sonda resistiva que se corroe → sensor capacitivo.</li>
+    <li>Sin WiFi en campo → LoRa o GSM con un gateway por rancho.</li>
+    <li>Costo de la nube al crecer → servidor propio.</li>
+  </ul>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>15</span></div>
+</section>
+
+<!-- 16. EQUIPO -->
+<section class="page">
+  <div class="bar"><span>AgroRiego Bajío</span><span>Equipo y repositorio</span></div>
+  <h1>Equipo, repositorio y trabajo futuro</h1>
+  <h2>Equipo</h2>
+  <p>Raúl Enrique Torres Ledesma<br>Ernesto Alonso Beltrán Acosta</p>
+  <h2>Repositorio del proyecto</h2>
+  <div class="tip" style="font-size:10pt"><b>🔗 github.com/a01710040/AgroRiego-Bajio</b><br><span style="font-size:8.4pt">Firmware · app web · diagrama de conexiones · caja de MDF · proyecto KiCad de la PCB · manuales y referencias · filminas · video · este booklet.</span></div>
+  <h2>Trabajo futuro</h2>
+  <ul>
+    <li>Sensor de temperatura y humedad ambiental (I2C en GPIO21/22, libres).</li>
+    <li>PCB fabricada por lote en lugar de la protoboard.</li>
+    <li>Control automático de bomba o electroválvula con relé cuando la humedad baje del umbral.</li>
+    <li>Alertas al celular.</li>
+    <li>Panel solar, batería y gabinete IP65 para uso en campo.</li>
+    <li>Varias parcelas y sensores en la misma app.</li>
+  </ul>
+  <h2>Notas</h2>
+  <div class="notes"><div></div><div></div><div></div><div></div><div></div></div>
+  <div class="foot"><span>AgroRiego Bajío · Project Booklet</span><span>16</span></div>
+</section>
+
+</body>
+</html>

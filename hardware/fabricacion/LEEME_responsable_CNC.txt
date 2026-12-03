@@ -1,0 +1,52 @@
+AGRORIEGO BAJIO v4 - PLACA PARA FRESADORA CNC
+==============================================
+(v4 reemplaza a la v3: el pulsador ahora es de 2 patas y los agujeros
+ de los LEDs pasaron a 1.0 mm. Favor de usar SOLO estos archivos.)
+
+DATOS DE LA PLACA
+-----------------
+- Tipo:        UNA CARA. Todo el cobre esta en la capa de ABAJO (bottom).
+- Medidas:     99 x 60 mm (rectangulo).
+- Material:    Placa de cobre de una cara (fenolica o FR4), minimo 10 x 7 cm.
+- Pistas:      0.8 mm y 1.2 mm.
+- Separacion:  0.4 mm minimo entre cobres.
+- Pads:        2.0 mm de diametro.
+- Puentes:     Ninguno.
+
+ARCHIVOS
+--------
+  Agro_proj-B_Cu.gbl       Cobre (capa de abajo) -> aislamiento de pistas
+  Agro_proj-Edge_Cuts.gm1  Contorno de la placa  -> corte exterior
+  Agro_proj.drl            Barrenos (Excellon, milimetros, coordenadas absolutas)
+  Agro_proj-drl_map.pdf    Mapa de barrenos (solo para revisar)
+
+!! IMPORTANTE: ESPEJEAR UNA SOLA VEZ !!
+--------------------------------------
+Los Gerbers de KiCad estan vistos desde ARRIBA (lado de componentes).
+Como el cobre esta ABAJO, hay que espejear en horizontal (eje Y) los
+TRES archivos juntos (cobre, contorno y barrenos), sobre el mismo eje.
+Si el programa lo hace solo al asignar la capa como "Bottom",
+NO volver a espejear.
+
+Comprobacion: viendo el lado del cobre (como se fresa), las tres tiras
+largas de 15 pines deben quedar a la IZQUIERDA y el conector chico de
+4 pines a la DERECHA.
+
+BARRENOS
+--------
+  Broca     Cantidad   Para
+  0.8 mm       10      Resistencias y capacitores
+  1.0 mm       55      Tiras de pines (incluye las 3 de los LEDs)
+  1.1 mm        2      Pulsador          (sirve broca de 1.0 mm)
+  3.2 mm        4      Tornillos M3 en las esquinas
+  ---------------------------------------
+  Total        71
+
+Si solo hay broca de 1.0 mm, se puede usar en todos los barrenos chicos.
+
+HERRAMIENTAS SUGERIDAS
+----------------------
+- Aislamiento: broca en V 20-30 grados, punta 0.1-0.2 mm, 2-3 pasadas.
+- Contorno:    fresa de 1-2 mm, dejando 2-4 puentecitos (tabs).
+
+Gracias!

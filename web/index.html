@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroRiego Bajío</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login">
+    <div class="tarjeta login-caja">
+      <h1>💧 AgroRiego Bajío</h1>
+      <p class="gris">Monitoreo de humedad del suelo</p>
+
+      <label>Usuario</label>
+      <input type="text" id="input-usuario" placeholder="Usuario del dueño">
+
+      <label>Contraseña</label>
+      <input type="password" id="input-contrasena" placeholder="Contraseña">
+
+      <p class="error oculta" id="error-login">Usuario o contraseña incorrectos.</p>
+
+      <button class="principal" onclick="iniciarComoDueno()">Iniciar sesión como dueño</button>
+      <p class="gris separador">o</p>
+      <button class="secundario" onclick="iniciarComoInvitado()">Iniciar como invitado</button>
+      <p class="gris pequeno">El invitado solo puede ver los datos, no cambiar nada.</p>
+    </div>
+  </div>
+
+  <!-- APP (se muestra después de iniciar sesión) -->
+  <div id="app" class="oculta">
+
+  <!-- Menú -->
+  <header>
+    <h1>💧 AgroRiego Bajío</h1>
+    <nav>
+      <button id="btn-inicio" class="activo" onclick="mostrarSeccion('inicio')">Inicio</button>
+      <button id="btn-historial" onclick="mostrarSeccion('historial')">Historial</button>
+      <button id="btn-ajustes" onclick="mostrarSeccion('ajustes')">Ajustes</button>
+      <button id="btn-salir" onclick="cerrarSesion()">Salir</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INICIO -->
+    <section id="inicio">
+      <div class="tarjeta centro">
+        <p class="gris" id="texto-parcela">Lote Norte · Maíz</p>
+        <div class="medidor" id="medidor">
+          <span id="valor-humedad">-- %</span>
+        </div>
+        <p class="mensaje" id="mensaje">Cargando...</p>
+        <p class="gris" id="texto-ultima"></p>
+      </div>
+
+      <div class="tarjeta">
+        <p class="gris">Última hora</p>
+        <svg id="grafica-mini" viewBox="0 0 600 200"></svg>
+      </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section id="historial" class="oculta">
+      <div class="tarjeta">
+        <div class="botones">
+          <button id="periodo-1" onclick="cargarHistorial(1)">1 h</button>
+          <button id="periodo-24" class="activo" onclick="cargarHistorial(24)">24 h</button>
+          <button id="periodo-168" onclick="cargarHistorial(168)">7 días</button>
+        </div>
+        <svg id="grafica-historial" viewBox="0 0 600 200"></svg>
+      </div>
+
+      <div class="estadisticas">
+        <div class="tarjeta centro">Promedio<b id="stat-promedio">--</b></div>
+        <div class="tarjeta centro">Máximo<b id="stat-maximo">--</b></div>
+        <div class="tarjeta centro">Mínimo<b id="stat-minimo">--</b></div>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="ajustes" class="oculta">
+      <div class="tarjeta">
+        <label>Nombre de la parcela</label>
+        <input type="text" id="input-parcela">
+
+        <label>Cultivo</label>
+        <select id="select-cultivo" onchange="cambiarCultivo()">
+          <option value="Maíz">Maíz</option>
+          <option value="Sorgo">Sorgo</option>
+          <option value="Fresa">Fresa</option>
+          <option value="Brócoli">Brócoli</option>
+        </select>
+
+        <label>Seco hasta (%)</label>
+        <input type="number" id="input-seco">
+
+        <label>Saturado desde (%)</label>
+        <input type="number" id="input-saturado">
+
+        <p class="error oculta" id="error">El límite seco debe ser menor que el saturado.</p>
+        <p class="ok oculta" id="guardado">✔ Guardado</p>
+
+        <button class="principal" onclick="guardarAjustes()">Guardar cambios</button>
+      </div>
+    </section>
+
+  </main>
+
+  </div>
+
+  <script src="config.js"></script>  <!-- Token y login (no se sube a GitHub). Si falta, modo prueba. -->
+  <script src="script.js"></script>
+</body>
+</html>

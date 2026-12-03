@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Conexiones en protoboard</title>
+<style>
+  html,body{margin:0;background:#fff;font-family:"Segoe UI",Arial,sans-serif}
+  svg{display:block}
+  .t{font-size:22px;font-weight:700;fill:#1F5C3A}
+  .s{font-size:15px;fill:#33413a}
+  .b{font-size:15px;font-weight:700;fill:#1f2a24}
+  .w{font-size:14px;font-weight:700;fill:#fff}
+  .n{font-size:13px;fill:#5f6b63}
+</style></head><body>
+<svg width="1400" height="860" viewBox="0 0 1400 860" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="860" fill="#ffffff"/>
+  <text x="40" y="46" class="t" style="font-size:28px">AgroRiego Bajío · Conexiones en protoboard (versión final, sin pulsador)</text>
+  <text x="40" y="74" class="s">Todos los cables son dupont hembra-macho: la hembra va al pin (placa de expansión o LM393) y el macho a la protoboard.</text>
+
+  <!-- ============ ESP32 + PLACA DE EXPANSION ============ -->
+  <rect x="40" y="110" width="400" height="620" rx="14" fill="#1d3b2a"/>
+  <text x="60" y="142" class="w" style="font-size:17px">Placa de expansión ESP32 (30 pines)</text>
+  <rect x="120" y="160" width="190" height="300" rx="8" fill="#26292b"/>
+  <rect x="145" y="175" width="140" height="95" rx="4" fill="#8e9399"/>
+  <text x="215" y="228" text-anchor="middle" class="w" style="fill:#1d1d1d">ESP32</text>
+  <text x="215" y="330" text-anchor="middle" class="w">NodeMCU</text>
+  <text x="215" y="352" text-anchor="middle" class="w">DevKit V1</text>
+  <rect x="190" y="440" width="50" height="34" rx="4" fill="#b9bec4"/>
+  <text x="215" y="500" text-anchor="middle" class="n" style="fill:#c9e4d1">USB (5 V)</text>
+
+  <!-- cabecera G V S -->
+  <text x="330" y="726" text-anchor="middle" class="w">G</text>
+  <text x="365" y="726" text-anchor="middle" class="w">V</text>
+  <text x="400" y="726" text-anchor="middle" class="w">S</text>
+  <g id="filas">
+    <!-- y = 575, 615, 655, 695 -->
+    <text x="60" y="580" class="w">D34 · sensor AO</text>
+    <text x="60" y="620" class="w">D25 · LED verde</text>
+    <text x="60" y="660" class="w">D26 · LED amarillo</text>
+    <text x="60" y="700" class="w">D27 · LED rojo</text>
+  </g>
+  <!-- pines -->
+  <g fill="#e8c35a" stroke="#6b5414" stroke-width="1.5">
+    <circle cx="330" cy="575" r="8"/><circle cx="365" cy="575" r="8"/><circle cx="400" cy="575" r="8"/>
+    <circle cx="330" cy="615" r="8"/><circle cx="365" cy="615" r="6" fill="#77724f"/><circle cx="400" cy="615" r="8"/>
+    <circle cx="330" cy="655" r="6" fill="#77724f"/><circle cx="365" cy="655" r="6" fill="#77724f"/><circle cx="400" cy="655" r="8"/>
+    <circle cx="330" cy="695" r="6" fill="#77724f"/><circle cx="365" cy="695" r="6" fill="#77724f"/><circle cx="400" cy="695" r="8"/>
+  </g>
+  <text x="60" y="760" class="n">G = tierra (GND) · V = alimentación · S = señal del pin.</text>
+  <text x="60" y="780" class="n">Pon el jumper de V en <tspan font-weight="700" fill="#b3261e">3.3 V</tspan> (nunca 5 V: el sensor alimenta al ADC).</text>
+
+  <!-- ============ PROTOBOARD ============ -->
+  <rect x="520" y="110" width="560" height="620" rx="12" fill="#f3f1ec" stroke="#d6d1c4" stroke-width="2"/>
+  <text x="540" y="142" class="b" style="font-size:17px">Protoboard</text>
+  <!-- riel GND -->
+  <line x1="545" y1="175" x2="1055" y2="175" stroke="#2a78b8" stroke-width="4"/>
+  <text x="1055" y="165" text-anchor="end" class="b" style="fill:#2a78b8">riel − (GND)</text>
+  <!-- riel 3V3 -->
+  <line x1="545" y1="205" x2="1055" y2="205" stroke="#d9412f" stroke-width="4"/>
+  <text x="1055" y="230" text-anchor="end" class="b" style="fill:#d9412f">riel + (3.3 V)</text>
+  <!-- agujeros decorativos -->
+  <g fill="#c9c3b5">
+    <!-- se dibujan con pattern -->
+  </g>
+  <defs>
+    <pattern id="h" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="7" y="7" width="6" height="6" rx="1" fill="#d8d2c4"/></pattern>
+  </defs>
+  <rect x="545" y="250" width="510" height="460" fill="url(#h)"/>
+  <line x1="545" y1="480" x2="1055" y2="480" stroke="#e4ded0" stroke-width="10"/>
+
+  <!-- tiras usadas para el sensor (columnas) -->
+  <g fill="#ffe7a8" stroke="#e0b84a" stroke-width="1.5">
+    <rect x="890" y="300" width="24" height="110" rx="5"/>
+  </g>
+  <text x="902" y="292" text-anchor="middle" class="n">AO</text>
+
+  <!-- ============ CADENAS DE LEDs ============ -->
+  <!-- fila y: 560, 610, 660 (en protoboard) -->
+  <g id="led1">
+    <rect x="575" y="548" width="24" height="24" rx="4" fill="#ffd9b8" stroke="#ff7a1a"/>
+    <!-- resistencia -->
+    <line x1="599" y1="560" x2="630" y2="560" stroke="#999" stroke-width="3"/>
+    <rect x="630" y="550" width="70" height="20" rx="9" fill="#e9d3a8" stroke="#a78a54"/>
+    <rect x="642" y="550" width="7" height="20" fill="#ff8c1a"/><rect x="656" y="550" width="7" height="20" fill="#ff8c1a"/><rect x="670" y="550" width="7" height="20" fill="#7a4a1e"/><rect x="686" y="550" width="5" height="20" fill="#c9a23a"/>
+    <line x1="700" y1="560" x2="745" y2="560" stroke="#999" stroke-width="3"/>
+    <!-- LED -->
+    <circle cx="775" cy="560" r="20" fill="#3fae5f" opacity=".25"/>
+    <circle cx="775" cy="560" r="13" fill="#3fae5f"/>
+    
+    
+    <line x1="790" y1="560" x2="830" y2="560" stroke="#222" stroke-width="3"/>
+    <line x1="830" y1="560" x2="830" y2="175" stroke="#222" stroke-width="3"/>
+    <circle cx="830" cy="175" r="5" fill="#222"/>
+  </g>
+  <g id="led2">
+    <rect x="575" y="598" width="24" height="24" rx="4" fill="#ffd9b8" stroke="#ff7a1a"/>
+    <line x1="599" y1="610" x2="630" y2="610" stroke="#999" stroke-width="3"/>
+    <rect x="630" y="600" width="70" height="20" rx="9" fill="#e9d3a8" stroke="#a78a54"/>
+    <rect x="642" y="600" width="7" height="20" fill="#ff8c1a"/><rect x="656" y="600" width="7" height="20" fill="#ff8c1a"/><rect x="670" y="600" width="7" height="20" fill="#7a4a1e"/><rect x="686" y="600" width="5" height="20" fill="#c9a23a"/>
+    <line x1="700" y1="610" x2="745" y2="610" stroke="#999" stroke-width="3"/>
+    <circle cx="775" cy="610" r="20" fill="#f2c230" opacity=".3"/>
+    <circle cx="775" cy="610" r="13" fill="#f2c230"/>
+    <line x1="790" y1="610" x2="860" y2="610" stroke="#222" stroke-width="3"/>
+    <line x1="860" y1="610" x2="860" y2="175" stroke="#222" stroke-width="3"/>
+    <circle cx="860" cy="175" r="5" fill="#222"/>
+  </g>
+  <g id="led3">
+    <rect x="575" y="648" width="24" height="24" rx="4" fill="#ffd9b8" stroke="#ff7a1a"/>
+    <line x1="599" y1="660" x2="630" y2="660" stroke="#999" stroke-width="3"/>
+    <rect x="630" y="650" width="70" height="20" rx="9" fill="#e9d3a8" stroke="#a78a54"/>
+    <rect x="642" y="650" width="7" height="20" fill="#ff8c1a"/><rect x="656" y="650" width="7" height="20" fill="#ff8c1a"/><rect x="670" y="650" width="7" height="20" fill="#7a4a1e"/><rect x="686" y="650" width="5" height="20" fill="#c9a23a"/>
+    <line x1="700" y1="660" x2="745" y2="660" stroke="#999" stroke-width="3"/>
+    <circle cx="775" cy="660" r="20" fill="#d9412f" opacity=".25"/>
+    <circle cx="775" cy="660" r="13" fill="#d9412f"/>
+    <line x1="790" y1="660" x2="890" y2="660" stroke="#222" stroke-width="3"/>
+    <line x1="890" y1="660" x2="890" y2="460" stroke="#222" stroke-width="3"/>
+    <path d="M890 460 L890 440 Q890 430 880 430 L870 430 Q860 430 860 420 L860 400" fill="none" stroke="#222" stroke-width="0"/>
+  </g>
+  <!-- el cátodo rojo sube al riel por la derecha de la tira AO -->
+  <line x1="890" y1="460" x2="940" y2="460" stroke="#222" stroke-width="3"/>
+  <line x1="940" y1="460" x2="940" y2="175" stroke="#222" stroke-width="3"/>
+  <circle cx="940" cy="175" r="5" fill="#222"/>
+  <text x="640" y="535" class="n">330 Ω (naranja-naranja-café)</text>
+  <text x="905" y="560" class="n">pata corta (−)</text>
+  <text x="905" y="577" class="n">al riel GND</text>
+  <text x="712" y="700" class="n">pata larga (+) hacia la resistencia</text>
+
+  <!-- ============ CABLES DESDE LA PLACA ============ -->
+  <!-- LEDs: S de D25/26/27 a la protoboard -->
+  <path d="M400 615 C470 615 500 560 587 560" fill="none" stroke="#3fae5f" stroke-width="5"/>
+  <path d="M400 655 C470 655 500 610 587 610" fill="none" stroke="#e0ad15" stroke-width="5"/>
+  <path d="M400 695 C470 695 500 660 587 660" fill="none" stroke="#d9412f" stroke-width="5"/>
+  <!-- Sensor: S de D34 a la tira AO -->
+  <path d="M400 575 C480 575 470 400 902 400" fill="none" stroke="#7b4bb7" stroke-width="5"/>
+  <!-- V de D34 al riel + -->
+  <path d="M365 575 C365 470 470 250 560 205" fill="none" stroke="#d9412f" stroke-width="5" stroke-dasharray="0"/>
+  <!-- G de D34 al riel − -->
+  <path d="M330 575 C330 430 450 200 600 175" fill="none" stroke="#222" stroke-width="5"/>
+  <!-- G de D25 tambien puede ir al riel; no hace falta -->
+
+  <!-- ============ LM393 ============ -->
+  <rect x="1130" y="250" width="230" height="160" rx="10" fill="#1f4fa0"/>
+  <text x="1245" y="345" text-anchor="middle" class="w" style="font-size:18px">LM393</text>
+  <circle cx="1300" cy="380" r="12" fill="#3a6fc4" stroke="#fff"/>
+  <text x="1245" y="372" text-anchor="middle" class="n" style="fill:#c9daf5">potenciómetro</text>
+  <!-- 4 pines arriba -->
+  <g fill="#e8c35a" stroke="#6b5414" stroke-width="1.5">
+    <circle cx="1165" cy="270" r="7"/><circle cx="1210" cy="270" r="7"/><circle cx="1255" cy="270" r="7" fill="#77724f"/><circle cx="1300" cy="270" r="7"/>
+  </g>
+  <text x="1165" y="300" text-anchor="middle" class="w" style="font-size:13px">VCC</text>
+  <text x="1210" y="300" text-anchor="middle" class="w" style="font-size:13px">GND</text>
+  <text x="1255" y="300" text-anchor="middle" class="w" style="font-size:13px">DO</text>
+  <text x="1300" y="300" text-anchor="middle" class="w" style="font-size:13px">AO</text>
+  <text x="1255" y="244" text-anchor="middle" class="n">DO sin conectar</text>
+  <!-- cables LM393 a protoboard -->
+  <path d="M1165 270 C1165 210 1110 205 1040 205" fill="none" stroke="#d9412f" stroke-width="5"/>
+  <circle cx="1040" cy="205" r="5" fill="#d9412f"/>
+  <path d="M1210 270 C1210 180 1110 175 1010 175" fill="none" stroke="#222" stroke-width="5"/>
+  <circle cx="1010" cy="175" r="5" fill="#222"/>
+  <path d="M1300 270 C1300 340 1100 320 902 320" fill="none" stroke="#7b4bb7" stroke-width="5"/>
+  <circle cx="902" cy="320" r="5" fill="#7b4bb7"/>
+
+  <!-- sonda -->
+  <circle cx="1220" cy="410" r="6" fill="#e8c35a" stroke="#6b5414"/><circle cx="1270" cy="410" r="6" fill="#e8c35a" stroke="#6b5414"/>
+  <path d="M1220 410 C1220 470 1205 490 1205 520" fill="none" stroke="#555" stroke-width="4"/>
+  <path d="M1270 410 C1270 470 1285 490 1285 520" fill="none" stroke="#555" stroke-width="4"/>
+  <rect x="1180" y="520" width="130" height="34" rx="5" fill="#c9cdd2" stroke="#7b8087"/>
+  <path d="M1200 554 L1200 690 L1212 710 L1224 690 L1224 554 Z" fill="#d4af37" stroke="#8a6d10"/>
+  <path d="M1266 554 L1266 690 L1278 710 L1290 690 L1290 554 Z" fill="#d4af37" stroke="#8a6d10"/>
+  <rect x="1120" y="640" width="250" height="90" fill="#8b5a2b" opacity=".35" rx="6"/>
+  <text x="1245" y="760" text-anchor="middle" class="b">Sonda de picos (en la maceta)</text>
+  <text x="1245" y="780" text-anchor="middle" class="n">2 cables, sin polaridad</text>
+
+  <!-- ============ LEYENDA ============ -->
+  <g transform="translate(40,810)">
+    <rect width="1320" height="40" rx="8" fill="#eaf5ee"/>
+    <line x1="20" y1="20" x2="50" y2="20" stroke="#7b4bb7" stroke-width="5"/><text x="58" y="25" class="s">AO → D34 (S)</text>
+    <line x1="200" y1="20" x2="230" y2="20" stroke="#d9412f" stroke-width="5"/><text x="238" y="25" class="s">3.3 V (V de la placa)</text>
+    <line x1="420" y1="20" x2="450" y2="20" stroke="#222" stroke-width="5"/><text x="458" y="25" class="s">GND (G de la placa)</text>
+    <line x1="630" y1="20" x2="660" y2="20" stroke="#3fae5f" stroke-width="5"/><line x1="664" y1="20" x2="694" y2="20" stroke="#e0ad15" stroke-width="5"/><line x1="698" y1="20" x2="728" y2="20" stroke="#d9412f" stroke-width="5"/>
+    <text x="736" y="25" class="s">S de D25 / D26 / D27 → resistencia → LED → GND</text>
+  </g>
+</svg>
+</body></html>

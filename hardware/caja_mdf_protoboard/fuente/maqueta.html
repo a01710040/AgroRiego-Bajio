@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Maqueta caja AgroRiego</title>
+<style>
+  :root { --k: 3.4px; --w: calc(191 * var(--k)); --d: calc(81 * var(--k)); --h: calc(48 * var(--k)); --t: calc(3 * var(--k)); }
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(ellipse at 50% 35%, #fbf8f2 0%, #e9e2d4 70%, #ddd3c1 100%);
+         font-family: "Segoe UI", Arial, sans-serif; display: flex; flex-direction: column; align-items: center; }
+  h1 { margin: 34px 0 0; font-size: 30px; color: #3e2a17; letter-spacing: .5px; }
+  p.sub { margin: 6px 0 0; color: #7a6248; font-size: 16px; }
+  .scene { flex: 1; width: 100%; perspective: 2200px; perspective-origin: 50% 20%; display: flex; align-items: center; justify-content: center; }
+  .box { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: translateY(40px) rotateX(-30deg) rotateY(-34deg); }
+  .f { position: absolute; left: 0; top: 0; background-size: 100% 100%; backface-visibility: hidden; }
+  .front { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+           background-image: url(cara_frente.svg); transform: translateZ(calc(var(--d) / 2)); filter: brightness(.93); }
+  .back  { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+           background-image: url(cara_atras.svg); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  .right { width: var(--d); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2);
+           background-image: url(cara_derecha.svg); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); filter: brightness(.78); }
+  .left  { width: var(--d); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2);
+           background-image: url(cara_izquierda.svg); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+  .top   { width: var(--w); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2);
+           background-image: url(cara_tapa.svg); transform: rotateX(90deg) translateZ(calc(var(--h) / 2 + var(--t))); filter: brightness(1.05); }
+  .lidf  { width: var(--w); height: var(--t); margin: calc(var(--t) / -2) 0 0 calc(var(--w) / -2); background: #c4a171;
+           transform: translateY(calc(var(--h) / -2 - var(--t) / 2)) translateZ(calc(var(--d) / 2)); }
+  .lidr  { width: var(--d); height: var(--t); margin: calc(var(--t) / -2) 0 0 calc(var(--d) / -2); background: #a8865a;
+           transform: translateY(calc(var(--h) / -2 - var(--t) / 2)) rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+  .shadow { position: absolute; width: calc(var(--w) * 1.08); height: calc(var(--d) * 1.15); left: 0; top: 0;
+            margin: calc(var(--d) * -0.575) 0 0 calc(var(--w) * -0.54); border-radius: 30px;
+            background: radial-gradient(ellipse, rgba(60,40,20,.38) 0%, rgba(60,40,20,0) 70%);
+            transform: rotateX(90deg) translateZ(calc(var(--h) / -2 - 14px)); }
+  .note { margin: 0 0 26px; color: #6d5741; font-size: 14px; }
+</style></head>
+<body>
+  <h1>AgroRiego Bajío · caja de MDF</h1>
+  <p class="sub">Versión protoboard · 191 × 81 × 51 mm · MDF de 3 mm · corte y grabado láser</p>
+  <div class="scene"><div class="box">
+    <div class="shadow"></div>
+    <div class="f back"></div><div class="f left"></div>
+    <div class="f front"></div><div class="f right"></div>
+    <div class="f top"></div><div class="f lidf"></div><div class="f lidr"></div>
+  </div></div>
+  <p class="note">Vista ilustrativa: arriba, LEDs de estado y botón PRUEBA; a la derecha, salida del cable de la sonda; a la izquierda, el USB.</p>
+</body></html>
